@@ -5,11 +5,13 @@ Our MySQL database is launched in a Docker container from [the official MySQL Do
 Below is a how-to guide for launching the MySQL database in a local container for testing purposes.
 
 
+
 # 1. Install Docker
 
 Download and install Docker desktop from [docker.com](https://www.docker.com/). Follow all set-up steps. You may be required to register a new account.
 
 You need have Docker desktop running to complete the next steps.
+
 
 
 # 2. Run the container creation script
@@ -19,7 +21,9 @@ In the root folder of the repository is a bash script called "make_containers_NO
 You should be able to run the script in the terminal using the `bash` command.
 
 
+
 Creating the container for the first time may take a while because the MySQL image needs to installed.
+
 
 
 When complete, you should be able to see the server running in the Docker Desktop window with the name "mysql-server-visual-survey".
@@ -27,12 +31,15 @@ When complete, you should be able to see the server running in the Docker Deskto
 You can come back to this window to start and stop the container whenever you need to.
 
 
+
 Now you should be able to access the login page without database errors.
+
 
 
 Changes to the database will persist even when stopping the container or rebooting your computer.
 
 You can reset the database by deleting it from the Docker Desktop window and running the bash script again.
+
 
 
 # Accessing the MySQL terminal
@@ -42,10 +49,13 @@ With the MySQL container running, you can access the MySQL terminal with the com
 `mysql-server-visual-survey` and `visualsurvey` are the default names for the server and the user respectively which were defined in the bash script.
 
 
+
 If you are using a Windows terminal, you may have to prefix the command with `winpty`.
 
 
+
 You will be prompted to enter a password. The default password is "password".
+
 
 
 Some example commands:
@@ -58,6 +68,14 @@ Some example commands:
 
 
 
+# Troubleshooting
+
+If you cannot get the bash script to create the Docker container, double check that Docker is running with the command `docker version`. If the command fails, then Docker is not running or has not been set up correctly.
 
 
 
+If Docker is running, you can try installing the MySQL image with the command `docker pull mysql` first before running the bash script again.
+
+
+
+If you have trouble running/accessing the login page, confirm that all dependencies have been installed by entering the command `npm install`.
