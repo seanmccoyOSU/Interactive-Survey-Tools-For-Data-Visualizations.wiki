@@ -16,23 +16,23 @@ You need have Docker desktop running to complete the next steps.
 
 # 2. Run the container creation script
 
-In the root folder of the repository is a bash script called "make_containers_NO_API.sh". This script will create and launch the MySQL docker container.
+In the root folder of the repository is a bash script called "make_containers_NO_API.sh". This script will create and launch the MySQL docker containers.
 
 You should be able to run the script in the terminal using the `bash` command.
 
 
 
-Creating the container for the first time may take a while because the MySQL image needs to installed.
+Creating the container for the first time may take a while because the MySQL image needs to installed. You may need to run the script a second time to get all containers working.
 
 
 
-When complete, you should be able to see the server running in the Docker Desktop window with the name "mysql-server-visual-survey".
+When complete, you should be able to see two containers running in the Docker Desktop window with the names "mysql-server-visual-survey" and "mysql-server-visualization".
 
-You can come back to this window to start and stop the container whenever you need to.
+You can come back to this window to start and stop the containers whenever you need to.
 
 
 
-Now you should be able to access the login page without database errors.
+Now you should be able to access the pages without database errors.
 
 
 
@@ -47,6 +47,8 @@ You can reset the database by deleting it from the Docker Desktop window and run
 With the MySQL container running, you can access the MySQL terminal with the command `docker exec -it mysql-server-visual-survey mysql -u visualsurvey -p`.
 
 `mysql-server-visual-survey` and `visualsurvey` are the default names for the server and the user respectively which were defined in the bash script.
+
+for the visualization database, use `visualization` instead of `visualsurvey`.
 
 
 
