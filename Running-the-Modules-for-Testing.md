@@ -14,7 +14,7 @@ Simply use the URL `http://localhost:8000/`. For this, you only need the UI serv
 
 ## Testing other endpoints
 
-For these you will need both the API and UI servers running.
+For these you will need both the API and UI servers running. You will also need the visualization MySQL docker container running. Refer to the separate tutorial page on this if you are unsure how to do this.
 
 The URL `http://localhost:8000/?editor=true` will load the page in editor mode. Whatever SVG you upload in this mode will be saved to the database.
 
@@ -29,7 +29,7 @@ First, make sure all dependencies are installed by entering the command `npm ins
 
 Run the MySQL docker container. Refer to the separate tutorial page on this if you are unsure how to do this.
 
-Enter the command `npm run dev-main` to run the webpage server in the terminal.
+Enter the command `npm run dev-main` to run the API and UI servers in the terminal.
 
 Open the webpage with the URL `http://localhost:5000/`.
 
