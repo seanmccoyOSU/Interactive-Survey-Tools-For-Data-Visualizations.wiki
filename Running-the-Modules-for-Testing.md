@@ -16,11 +16,9 @@ Simply use the URL `http://localhost:8000/`. For this, you only need the UI serv
 
 For these you will need both the API and UI servers running. You will also need the visualization MySQL docker container running. Refer to the separate tutorial page on this if you are unsure how to do this.
 
-The URL `http://localhost:8000/?editor=true` will load the page in editor mode. Whatever SVG you upload in this mode will be saved to the database.
-
 The URL `http://localhost:8000/{id}`, where `{id}` is the ID of a visualization in the database, will load the page as a participant for the specific visualization.
 
-The URL `http://localhost:8000/{id}?editor=true`, where `{id}` is the ID of a visualization in the database, will load the page as an editor for the specific visualization.
+The URL `http://localhost:8000/{id}?editor=true`, where `{id}` is the ID of a visualization in the database, will load the page as an editor for the specific visualization. Uploading a file on this page will change the file in the database for the associated ID.
 
 
 # Running the login page
