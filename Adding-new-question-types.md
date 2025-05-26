@@ -1,0 +1,3 @@
+A question type in this web app in the expected form of response to the question. It can be a standard response or a response left on an interactive visual. An array of objects is used to define question types. This makes defining a new question type easy.
+
+To define a new question type, add a new object to the array in the file `main/ui/public/src/questionTypes.mjs`. A guide for adding a new question type is provided at the top of the file. For a standard response, editing the file `main/ui/views/takeSurveyPage.handlebars` may be required as well. For a visual response, a new visualization engine feature will need to be added (see the separate guide on that).
