@@ -1,3 +1,7 @@
+# Setting the correct environment variables
+
+By default, the app uses `.env` in the root directory for environment variables. When you follow the guides on this page, make sure you are using the default `.env` file as seen on the repo, and that you have not replaced it with `.env.local`.
+
 # Running the visualization engine
 
 First, make sure all dependencies are installed by entering the command `npm install`.
