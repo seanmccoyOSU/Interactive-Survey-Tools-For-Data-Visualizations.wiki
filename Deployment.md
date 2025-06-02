@@ -89,6 +89,7 @@ cd <your-app-directory>
 mv .env.production .env
 ```
 CAUTION: DO NOT USE UNSECURE DEFAULT VALUES
+
 2. Use docker compose to build the project and run it in the VM instance.
 ```
 docker compose -f docker-compose.prod.yml up --build
