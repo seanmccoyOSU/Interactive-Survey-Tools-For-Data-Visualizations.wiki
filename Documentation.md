@@ -59,20 +59,46 @@ gcloud projects list
 ```
 gcloud config set PROJECT_NAME_HERE
 ```
-4. Create a compressed tarball archive of the application:
+4. Open up all firewall ports for testing (change to specific ports when deploying publicly):
+```
+gcloud compute firewall-rules create allow-all-ports \
+  --allow tcp:0-65535 \
+  --source-ranges=0.0.0.0/0 \
+  --target-tags=http-server \
+  --description="Allow all ports for testing"
+```
+5. Create a compressed tarball archive of the application:
 ```
 tar --exclude='node_modules' --exclude='.git' -czf app.tar.gz .
 ```
-5. Copy the tarball file into the VM instance:
+6. Copy the tarball file into the VM instance:
 ```
 gcloud compute scp app.tar.gz <vm-name>:~
 ```
-6. In the VM shell, extract the acrhive:
+7. In the VM shell, extract the acrhive:
 ```
 tar -xzf app.tar.gz
 cd <your-app-directory>
 ```
-7. Ensure that all files are there by running `ls -la`. Look specifically for .env, .env.production
+8. Ensure that all files are there by running `ls -la`. Look specifically for .env, .env.production
 
-
-
+### Running the Application
+1. Use the VM shell. Since we are deploying, we don't need the regular ".env" file anymore. To replace this with the ".env.production" file, use
+```
+mv .env.production .env
+```
+2. Use docker compose to build the project and run it in the VM instance.
+```
+docker compose -f docker-compose.prod.yml up --build
+```
+3. Ensure that all ports are running fully in your browser:
+```
+http://<EXTERNAL_IP>:5000 → Main UI
+http://<EXTERNAL_IP>:8000 → Visualization UI
+http://<EXTERNAL_IP>:5050 → Main API (JSON)
+http://<EXTERNAL_IP>:8080 → Visualization API (JSON)
+```
+4. Run this command to clean up everything:
+```
+docker compose down
+```
