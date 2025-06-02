@@ -14,6 +14,7 @@ This application uses Docker Compose to build a multi-service system consisting 
 5. Under the networking section, check "Allow HTTP traffic" and "Allow HTTPS traffic" and tag the instance with a network tag such as http-server
 6. Press create and wait for the VM instance to finish being created
 
+## Deployment
 ### SSH Into VM and Set Up
 1. Click on the SSH button next to the VM instance name
 2. Install Docker and Docker Compose with the following prompts:
